@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "Just Reminder Maemotte",
+    "description": "The name of the extension"
+  },
+  "extDesc": {
+    "message": "Recurring task reminder that automatically avoids non-working days (weekends/holidays) and notifies you in advance on optimal business days.",
+    "description": "The description of the extension"
+  }
+}

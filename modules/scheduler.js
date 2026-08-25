@@ -224,7 +224,7 @@ export async function updateBadgeCount() {
 
     if (dueTodayCount > 0) {
       await chrome.action.setBadgeText({ text: String(dueTodayCount) });
-      await chrome.action.setBadgeBackgroundColor({ color: '#4f46e5' });
+      await chrome.action.setBadgeBackgroundColor({ color: '#00c6ff' });
     } else {
       await chrome.action.setBadgeText({ text: '' });
     }

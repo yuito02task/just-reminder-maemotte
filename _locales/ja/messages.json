@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "Just Reminder Maemotte",
+    "description": "The name of the extension"
+  },
+  "extDesc": {
+    "message": "Googleカレンダーと連携・役割分担。土日・祝日・独自休日などの通知不能日を自動で避けて、前営業日に前もって通知する定期タスクリマインダー。",
+    "description": "The description of the extension"
+  }
+}
