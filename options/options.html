@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Just Reminder - Non-Working Days & Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="options-layout">
+    <!-- サイドナビゲーション -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1 class="brand-title" data-i18n="appName" data-i18n-html="true"><span class="brand-pre-title">Just Reminder</span><span class="brand-main-title">Maemotte</span></h1>
+          <span class="brand-ver">v1.0.0</span>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <button class="nav-item active" data-target="section-calendar">
+          <span class="nav-icon">📅</span>
+          <span data-i18n="optNavCalendar">通知不能日カレンダー</span>
+        </button>
+        <button class="nav-item" data-target="section-custom-holidays">
+          <span class="nav-icon">🏖️</span>
+          <span data-i18n="optNavCustomHolidays">手動登録（休業日・不在日）</span>
+        </button>
+        <button class="nav-item" data-target="section-general">
+          <span class="nav-icon">⚙️</span>
+          <span data-i18n="optNavGeneral">全体・補正ルール設定</span>
+        </button>
+        <button class="nav-item" data-target="section-backup">
+          <span class="nav-icon">💾</span>
+          <span data-i18n="optNavBackup">データ管理</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <p data-i18n="optSidebarDesc" data-i18n-html="true">Googleカレンダーと連携し、<br>定期タスクを最適日に通知します。</p>
+      </div>
+    </aside>
+
+    <!-- メインコンテンツエリア -->
+    <main class="main-content">
+      <!-- 1. 通知不能日カレンダー セクション -->
+      <section id="section-calendar" class="content-section active">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title" data-i18n="calSectionTitle">通知不能日カレンダー</h2>
+            <p class="section-desc" data-i18n="calSectionDesc">土日・祝日および手動登録された休業日・不在日が表示されます。日付をクリックすると通知不能日の追加・解除ができます。</p>
+          </div>
+          <div class="calendar-controls">
+            <button id="btn-prev-month" class="btn btn-secondary btn-sm" data-i18n="calBtnPrev">◀ 前月</button>
+            <span id="calendar-month-label" class="calendar-month-label">2026年 8月</span>
+            <button id="btn-next-month" class="btn btn-secondary btn-sm" data-i18n="calBtnNext">次月 ▶</button>
+          </div>
+        </div>
+
+        <!-- カレンダーの凡例 -->
+        <div class="calendar-legend">
+          <span class="legend-item"><span class="legend-dot dot-weekend"></span> <span data-i18n="legendWeekend">土日</span></span>
+          <span class="legend-item"><span class="legend-dot dot-holiday"></span> <span id="legend-holiday-label" data-i18n="legendHoliday">公的祝日</span></span>
+          <span class="legend-item"><span class="legend-dot dot-custom"></span> <span data-i18n="legendCustom">手動登録（休業日・不在日）</span></span>
+          <span class="legend-item"><span class="legend-dot dot-task"></span> <span data-i18n="legendTask">通知予定あり</span></span>
+        </div>
+
+        <!-- カレンダーグリッド -->
+        <div class="calendar-container">
+          <div class="calendar-grid-header">
+            <div class="day-name sunday" data-i18n="daySun">日</div>
+            <div class="day-name" data-i18n="dayMon">月</div>
+            <div class="day-name" data-i18n="dayTue">火</div>
+            <div class="day-name" data-i18n="dayWed">水</div>
+            <div class="day-name" data-i18n="dayThu">木</div>
+            <div class="day-name" data-i18n="dayFri">金</div>
+            <div class="day-name saturday" data-i18n="daySat">土</div>
+          </div>
+          <div id="calendar-days-grid" class="calendar-grid-body">
+            <!-- JavaScriptで動的生成 -->
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. 手動登録（休業日・不在日） セクション -->
+      <section id="section-custom-holidays" class="content-section">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title" data-i18n="customSectionTitle">手動登録（休業日・不在日）</h2>
+            <p class="section-desc" data-i18n="customSectionDesc">会社独自の夏季休暇・年末年始・創立記念日や、個人の有休・不在期間を登録します。</p>
+          </div>
+          <button id="btn-add-holiday-modal" class="btn btn-primary" data-i18n="btnAddHoliday">
+            ＋ 通知不能日を追加
+          </button>
+        </div>
+
+        <div class="card">
+          <div id="custom-holidays-list" class="custom-holidays-list">
+            <!-- 動的生成 -->
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. 全体・補正ルール設定 セクション -->
+      <section id="section-general" class="content-section">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title" data-i18n="generalSectionTitle">全体・補正ルール設定</h2>
+            <p class="section-desc" data-i18n="generalSectionDesc">通知エンジンおよび自動補正の基本動作をカスタマイズします。</p>
+          </div>
+          <button id="btn-test-notification" class="btn btn-secondary btn-sm" data-i18n="btnTestNotification">
+            🔔 テスト通知を発火する
+          </button>
+        </div>
+
+        <div class="card settings-card">
+          <!-- 表示言語設定 -->
+          <div class="setting-row">
+            <div class="setting-info">
+              <label class="setting-label" data-i18n="settingLangTitle">表示言語 (Language)</label>
+              <p class="setting-help" data-i18n="settingLangHelp">UIの表示言語を選択します。</p>
+            </div>
+            <select id="setting-language" class="form-select w-auto">
+              <option value="auto">自動判定 (Auto Detect)</option>
+              <option value="ja">日本語 (Japanese)</option>
+              <option value="en">English (英語)</option>
+            </select>
+          </div>
+
+          <!-- 祝日判定の国・地域設定 -->
+          <div class="setting-row">
+            <div class="setting-info">
+              <label class="setting-label" data-i18n="settingCountryTitle">祝日の国・地域 (Country / Region)</label>
+              <p class="setting-help" data-i18n="settingCountryHelp">公的祝日判定に使用する国・地域を選択します。</p>
+            </div>
+            <select id="setting-holiday-country" class="form-select w-auto">
+              <!-- JSで動的生成 -->
+            </select>
+          </div>
+
+          <!-- 通知音（サウンド）設定 -->
+          <div class="setting-row">
+            <div class="setting-info">
+              <label class="setting-label" data-i18n="settingSoundTitle">通知音を鳴らす (Sound)</label>
+              <p class="setting-help" data-i18n="settingSoundHelp">通知が表示されたときに心地よいチャイム音を再生します。</p>
+            </div>
+            <div class="flex-row gap-2">
+              <button id="btn-play-sound-test" type="button" class="btn btn-secondary btn-xs" data-i18n="btnPlaySoundTest">
+                🎵 音を試聴する
+              </button>
+              <label class="toggle-switch">
+                <input type="checkbox" id="setting-enable-sound" checked>
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <!-- 土日除外 -->
+          <div class="setting-row">
+            <div class="setting-info">
+              <label class="setting-label" data-i18n="settingWeekendsTitle">土日を通知不能日にする</label>
+              <p class="setting-help" data-i18n="settingWeekendsHelp">土曜・日曜にあたる予定日・時刻のタスクを自動補正します。</p>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="setting-exclude-weekends">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <!-- 祝日除外 -->
+          <div class="setting-row">
+            <div class="setting-info">
+              <label class="setting-label" data-i18n="settingHolidaysTitle">公的祝日を通知不能日にする</label>
+              <p class="setting-help" data-i18n="settingHolidaysHelp">選択した国の公的祝日を自動計算して通知不能日として扱います。</p>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="setting-exclude-holidays">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <!-- デフォルト補正ルール -->
+          <div class="setting-row">
+            <div class="setting-info">
+              <label class="setting-label" data-i18n="settingDefaultRuleTitle">標準の補正ルール</label>
+              <p class="setting-help" data-i18n="settingDefaultRuleHelp">タスク作成時にデフォルトで選択される補正方法です。</p>
+            </div>
+            <select id="setting-default-rule" class="form-select w-auto">
+              <option value="before" data-i18n="ruleBefore">直前の通知可能日に前倒し（前営業日・推奨）</option>
+              <option value="after" data-i18n="ruleAfter">直後の通知可能日に後ろ倒し（翌営業日）</option>
+              <option value="skip" data-i18n="ruleSkip">通知不能日はスキップ</option>
+              <option value="exact" data-i18n="ruleExact">補正せず当日・指定時刻に通知</option>
+            </select>
+          </div>
+
+          <!-- 月次見直しリマインダー -->
+          <div class="setting-row">
+            <div class="setting-info">
+              <label class="setting-label" data-i18n="settingMonthlyTitle">月次の通知不能日見直しリマインダー</label>
+              <p class="setting-help" data-i18n="settingMonthlyHelp">毎月指定日に「来月の通知不能日設定を見直しませんか？」という通知を出します。</p>
+            </div>
+            <div class="flex-row gap-2">
+              <select id="setting-monthly-day" class="form-select w-auto">
+                <option value="20">毎月20日 / Day 20</option>
+                <option value="25">毎月25日 / Day 25</option>
+                <option value="28">毎月28日 / Day 28</option>
+                <option value="1">毎月1日 / Day 1</option>
+              </select>
+              <label class="toggle-switch">
+                <input type="checkbox" id="setting-monthly-reminder">
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="actions-bar">
+          <button id="btn-save-settings" class="btn btn-primary" data-i18n="btnSaveSettings">設定を保存</button>
+        </div>
+      </section>
+
+      <!-- 4. データ管理 セクション -->
+      <section id="section-backup" class="content-section">
+        <div class="section-header">
+          <h2 class="section-title" data-i18n="backupSectionTitle">データ管理・バックアップ</h2>
+          <p class="section-desc" data-i18n="backupSectionDesc">タスクや通知不能日設定のバックアップ（エクスポート）および復元（インポート）を行えます。</p>
+        </div>
+
+        <div class="card backup-card">
+          <div class="backup-section">
+            <h3 data-i18n="exportTitle">エクスポート</h3>
+            <p data-i18n="exportDesc">現在の設定、タスク一覧、手動登録データをJSONファイルとしてダウンロードします。</p>
+            <button id="btn-export-data" class="btn btn-secondary mt-2" data-i18n="btnExport">📥 JSONをエクスポート</button>
+          </div>
+
+          <hr class="divider">
+
+          <div class="backup-section">
+            <h3 data-i18n="importTitle">インポート</h3>
+            <p data-i18n="importDesc">保存したJSONファイルから設定・タスク・通知不能日データを復元します。</p>
+            <input type="file" id="input-import-file" accept=".json" style="display: none;">
+            <button id="btn-import-trigger" class="btn btn-secondary mt-2" data-i18n="btnImport">📤 JSONをインポート</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- 手動登録（休業日・不在日）追加/編集 モーダル -->
+  <div id="holiday-modal" class="modal-backdrop" style="display: none;">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="holiday-modal-title" class="modal-title" data-i18n="modalHolidayTitleAdd">通知不能日を追加</h2>
+        <button id="btn-holiday-close" class="modal-close-btn">✕</button>
+      </div>
+      <form id="holiday-form" class="modal-body">
+        <input type="hidden" id="holiday-id">
+
+        <div class="form-group">
+          <label for="holiday-name" class="form-label"><span data-i18n="labelHolidayName">名称 / 理由</span> <span class="required">*</span></label>
+          <input type="text" id="holiday-name" class="form-input" placeholder="例: 夏季休業、個人有休、棚卸し" required maxlength="50">
+        </div>
+
+        <div class="form-row">
+          <div class="form-group flex-1">
+            <label for="holiday-start-date" class="form-label"><span data-i18n="labelStartDate">開始日</span> <span class="required">*</span></label>
+            <input type="date" id="holiday-start-date" class="form-input" required>
+          </div>
+          <div class="form-group flex-1">
+            <label for="holiday-end-date" class="form-label" data-i18n="labelEndDate">終了日（単日なら省略可）</label>
+            <input type="date" id="holiday-end-date" class="form-input">
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" id="btn-holiday-cancel" class="btn btn-secondary" data-i18n="btnCancel">キャンセル</button>
+          <button type="submit" id="btn-holiday-save" class="btn btn-primary" data-i18n="btnSave">保存する</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container"></div>
+  <script type="module" src="options.js"></script>
+</body>
+</html>

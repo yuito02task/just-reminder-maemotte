@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Just Reminder</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- ヘッダー -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-icon">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+        </div>
+        <div class="brand-info">
+          <h1 class="brand-title" data-i18n="appName" data-i18n-html="true"><span class="brand-pre-title">Just Reminder</span><span class="brand-main-title">Maemotte</span></h1>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="btn-add-task-trigger" class="btn btn-primary btn-sm">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          <span data-i18n="newTask">新規追加</span>
+        </button>
+        <button id="btn-open-options" class="icon-btn" data-i18n-title="optionsTitle" title="通知不能日・全体設定">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- 検索 & フィルター -->
+    <div class="controls-bar">
+      <div class="tabs-container">
+        <button class="tab-btn active" data-tab="all" data-i18n="tabAll">すべて</button>
+        <button class="tab-btn" data-tab="today" data-i18n="tabToday">本日/直近</button>
+        <button class="tab-btn" data-tab="adjusted" data-i18n="tabAdjusted">補正あり</button>
+      </div>
+      <div class="summary-badge" id="task-summary-badge">0件</div>
+    </div>
+
+    <!-- タスク一覧エリア -->
+    <main class="tasks-main">
+      <div id="tasks-list" class="tasks-list">
+        <!-- 動的レンダリング -->
+      </div>
+      <div id="empty-state" class="empty-state" style="display: none;">
+        <div class="empty-icon">📝</div>
+        <p class="empty-title" data-i18n="emptyTitle">登録されているタスクがありません</p>
+        <p class="empty-desc" data-i18n="emptyDesc" data-i18n-html="true">定期タスクを追加してみましょう。<br>土日祝や独自休業日などの通知不能日を避けて前営業日に前もって通知できます。</p>
+        <button id="btn-empty-add" class="btn btn-primary btn-sm mt-3" data-i18n="btnEmptyAdd">＋ 最初のタスクを追加</button>
+      </div>
+    </main>
+
+    <!-- フッター -->
+    <footer class="app-footer">
+      <button id="btn-footer-calendar" class="btn-calendar-link">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+          <line x1="16" y1="2" x2="16" y2="6"></line>
+          <line x1="8" y1="2" x2="8" y2="6"></line>
+          <line x1="3" y1="10" x2="21" y2="10"></line>
+        </svg>
+        <span data-i18n="btnOpenCalendar">📅 通知不能日カレンダー</span>
+      </button>
+    </footer>
+  </div>
+
+  <!-- タスク追加 / 編集 モーダル -->
+  <div id="task-modal" class="modal-backdrop" style="display: none;">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modal-title" class="modal-title" data-i18n="modalTitleAdd">タスクを追加</h2>
+        <button id="btn-modal-close" class="modal-close-btn">✕</button>
+      </div>
+      <form id="task-form" class="modal-body">
+        <input type="hidden" id="task-id">
+
+        <!-- タイトル -->
+        <div class="form-group">
+          <label for="task-title" class="form-label"><span data-i18n="labelTaskTitle">タスク名</span> <span class="required">*</span></label>
+          <input type="text" id="task-title" class="form-input" placeholder="例: 月次経費精算の提出" required maxlength="100">
+        </div>
+
+        <!-- メモ / 説明 -->
+        <div class="form-group">
+          <label for="task-memo" class="form-label" data-i18n="labelTaskMemo">メモ・作業URL（任意）</label>
+          <textarea id="task-memo" class="form-textarea" rows="2" placeholder="詳細や確認先URLを入力"></textarea>
+        </div>
+
+        <!-- 繰り返し設定 -->
+        <div class="form-row">
+          <div class="form-group flex-1">
+            <label for="task-repeat-type" class="form-label" data-i18n="labelRepeatType">繰り返し頻度</label>
+            <select id="task-repeat-type" class="form-select">
+              <option value="monthly" data-i18n="repeatMonthly">毎月（日付指定）</option>
+              <option value="weekly" data-i18n="repeatWeekly">毎週（曜日指定）</option>
+              <option value="daily" data-i18n="repeatDaily">毎日（時刻指定）</option>
+              <option value="hourly" data-i18n="repeatHourly">毎時（毎時○分）</option>
+              <option value="interval" data-i18n="repeatInterval">一定間隔（毎分・○分ごと）</option>
+              <option value="once" data-i18n="repeatOnce">単発（1回のみ）</option>
+            </select>
+          </div>
+
+          <div class="form-group flex-1" id="group-monthly-day">
+            <label for="task-monthly-day" class="form-label" data-i18n="labelMonthlyDay">指定日</label>
+            <select id="task-monthly-day" class="form-select"></select>
+          </div>
+
+          <div class="form-group flex-1" id="group-weekly-day" style="display: none;">
+            <label for="task-weekly-day" class="form-label" data-i18n="labelWeeklyDay">指定曜日</label>
+            <select id="task-weekly-day" class="form-select">
+              <option value="1" data-i18n="dayMon">月曜日</option>
+              <option value="2" data-i18n="dayTue">火曜日</option>
+              <option value="3" data-i18n="dayWed">水曜日</option>
+              <option value="4" data-i18n="dayThu">木曜日</option>
+              <option value="5" data-i18n="dayFri">金曜日</option>
+              <option value="6" data-i18n="daySat">土曜日</option>
+              <option value="0" data-i18n="daySun">日曜日</option>
+            </select>
+          </div>
+
+          <div class="form-group flex-1" id="group-hourly-minute" style="display: none;">
+            <label for="task-hourly-minute" class="form-label" data-i18n="labelHourlyMinute">毎時の指定分</label>
+            <select id="task-hourly-minute" class="form-select">
+              <option value="0">00分 (:00)</option>
+              <option value="10">10分 (:10)</option>
+              <option value="15">15分 (:15)</option>
+              <option value="20">20分 (:20)</option>
+              <option value="30">30分 (:30)</option>
+              <option value="45">45分 (:45)</option>
+              <option value="50">50分 (:50)</option>
+            </select>
+          </div>
+
+          <div class="form-group flex-1" id="group-interval-minutes" style="display: none;">
+            <label for="task-interval-minutes" class="form-label" data-i18n="labelIntervalMinutes">通知間隔（分）</label>
+            <select id="task-interval-minutes" class="form-select">
+              <option value="5">5分ごと</option>
+              <option value="10">10分ごと</option>
+              <option value="15" selected>15分ごと</option>
+              <option value="20">20分ごと</option>
+              <option value="30">30分ごと</option>
+              <option value="45">45分ごと</option>
+              <option value="60">60分ごと</option>
+              <option value="90">90分ごと</option>
+              <option value="120">120分ごと</option>
+            </select>
+          </div>
+
+          <div class="form-group flex-1" id="group-once-date" style="display: none;">
+            <label for="task-once-date" class="form-label" data-i18n="labelOnceDate">指定日</label>
+            <input type="date" id="task-once-date" class="form-input">
+          </div>
+        </div>
+
+        <div class="form-group" id="group-task-time">
+          <label for="task-time" class="form-label" data-i18n="labelNotificationTime">通知時刻</label>
+          <input type="time" id="task-time" class="form-input" value="09:00" required>
+        </div>
+
+        <div class="form-group highlight-box">
+          <label for="task-adjustment-rule" class="form-label font-bold text-primary" data-i18n="labelAdjustmentRule">
+            ⚡ 通知不能日（土日祝・手動登録日）の補正
+          </label>
+          <select id="task-adjustment-rule" class="form-select">
+            <option value="before" data-i18n="ruleBefore">直前の通知可能日に前倒し（推奨・前営業日）</option>
+            <option value="after" data-i18n="ruleAfter">直後の通知可能日に後ろ倒し（翌営業日）</option>
+            <option value="skip" data-i18n="ruleSkip">通知不能日はスキップ</option>
+            <option value="exact" data-i18n="ruleExact">補正せず当日・指定時刻に通知</option>
+          </select>
+          
+          <div id="schedule-preview-box" class="preview-box">
+            <div class="preview-header">
+              <span class="preview-label" data-i18n="previewLabel">次回通知の予測:</span>
+              <span id="preview-status-badge" class="badge badge-before">⚡ 前倒し</span>
+            </div>
+            <p id="preview-text" class="preview-text">計算中...</p>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" id="btn-modal-cancel" class="btn btn-secondary" data-i18n="btnCancel">キャンセル</button>
+          <button type="submit" id="btn-modal-save" class="btn btn-primary" data-i18n="btnSave">保存する</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 初回オンボーディング モーダル -->
+  <div id="onboarding-modal" class="modal-backdrop" style="display: none;">
+    <div class="modal-card onboarding-card">
+      <div class="onboarding-step-badge" data-i18n="obStep">ステップ 1/2</div>
+      <h2 class="onboarding-title" data-i18n="obTitle">Just Reminder へようこそ！</h2>
+      <p class="onboarding-desc" data-i18n="obDesc" data-i18n-html="true">
+        日次・週次・月次や毎時の定期タスクを<b>土日・祝日・独自休日などの通知不能日を避けて前営業日に前もって自動補正して通知する</b>拡張機能です。
+      </p>
+
+      <div class="onboarding-section">
+        <h3 class="onboarding-subtitle" data-i18n="obSectionTitle">通知不能日と地域の基本設定</h3>
+        
+        <div class="form-group mb-2">
+          <label for="ob-country" class="form-label font-bold" data-i18n="obCountryLabel">祝日を判定する国・地域:</label>
+          <select id="ob-country" class="form-select"></select>
+        </div>
+
+        <label class="checkbox-card">
+          <input type="checkbox" id="ob-weekends" checked>
+          <div class="checkbox-text">
+            <strong data-i18n="obWeekendsTitle">土日を通知不能日にする</strong>
+            <span data-i18n="obWeekendsDesc">土日にあたるタスクは自動で前営業日などに前もって補正されます。</span>
+          </div>
+        </label>
+
+        <label class="checkbox-card">
+          <input type="checkbox" id="ob-holidays" checked>
+          <div class="checkbox-text">
+            <strong data-i18n="obHolidaysTitle">公的祝日を通知不能日にする</strong>
+            <span data-i18n="obHolidaysDesc">選択した国の公的祝日を自動判定して補正します。</span>
+          </div>
+        </label>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" id="btn-ob-skip" class="btn btn-secondary" data-i18n="btnObSkip">あとで設定</button>
+        <button type="button" id="btn-ob-complete" class="btn btn-primary" data-i18n="btnObComplete">設定して使い始める</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container"></div>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

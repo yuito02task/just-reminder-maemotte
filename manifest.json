@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "Just Reminder Maemotte",
+  "version": "1.0.0",
+  "description": "Googleカレンダーと連携・役割分担。土日・祝日・独自休日などの通知不能日を自動で避けて、前営業日に前もって通知する定期タスクリマインダー。",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
+    "default_title": "Just Reminder Maemotte"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": true
+  },
+  "permissions": [
+    "storage",
+    "alarms",
+    "notifications"
+  ]
+}
