@@ -2,10 +2,19 @@
 # Git Ignore - Just Reminder Maemotte
 # ==============================================================================
 
-# Internal Design Docs & Requirements
+# Internal Design Docs, AI Notes & Requirements
 just-reminder-requirements.md
+*requirements*.md
+DEVELOPMENT_NOTES.md
+DEVELOPMENT_NOTES*.md
+AGENTS.md
+GEMINI.md
+*prompt*.md
+*notes*.md
 *.doc.md
 design_notes/
+walkthrough*.md
+implementation_plan*.md
 
 # One-off Build & Generation Scripts
 IconGenerator.cs
